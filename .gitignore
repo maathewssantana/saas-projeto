@@ -1,0 +1,11 @@
+nano .gitignore
+```
+
+Cola:
+```
+node_modules/
+.env
+.env.local
+*.log
+.next/
+dist/

@@ -1,0 +1,10 @@
+{
+  "name": "app-service",
+  "version": "1.0.0",
+  "main": "index.js",
+  "dependencies": {
+    "fastify": "^4.28.0",
+    "pg": "^8.11.0",
+    "dotenv": "^16.4.0"
+  }
+}
