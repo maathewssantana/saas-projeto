@@ -1,4 +1,4 @@
-name: CI/CD Deploy
+name: CI
 
 on:
   push:
@@ -8,7 +8,7 @@ on:
 
 jobs:
   test:
-    name: Validar projeto
+    name: Validar e buildar projeto
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -33,31 +33,12 @@ jobs:
           NEXT_PUBLIC_AUTH_URL: http://localhost:3001
           NEXT_PUBLIC_APP_URL: http://localhost:3002
 
-  deploy:
-    name: Deploy no Railway
-    runs-on: ubuntu-latest
-    needs: test
-    if: github.ref == 'refs/heads/main'
-    steps:
-      - uses: actions/checkout@v4
+      - name: Verificar Auth Service
+        run: |
+          cd services/auth
+          npm ci
 
-      - name: Install Railway CLI
-        run: npm install -g @railway/cli
-
-      - name: Deploy Auth Service
-        run: railway up --service auth-service
-        working-directory: ./services/auth
-        env:
-          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
-
-      - name: Deploy App Service
-        run: railway up --service app-service
-        working-directory: ./services/app
-        env:
-          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
-
-      - name: Deploy Frontend
-        run: railway up --service frontend
-        working-directory: ./frontend
-        env:
-          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+      - name: Verificar App Service
+        run: |
+          cd services/app
+          npm ci
